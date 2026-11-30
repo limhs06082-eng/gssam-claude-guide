@@ -127,6 +127,7 @@ export const courses: NavCourse[] = [
         pages: [
           { slug: "docs-and-slides", title: "문서와 발표 자료 만들기(Docs·Slides)" },
           { slug: "sheets-and-whiteboards", title: "표와 화이트보드 만들기(Sheets·Whiteboards)" },
+          { slug: "install-as-app", title: "만든 도구를 앱으로 설치하기" },
           { slug: "visuals", title: "차트와 그림으로 설명받기" },
         ],
       },
