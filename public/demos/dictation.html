@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>받아쓰기 연습</title>
+<style>
+  :root { --ink:#2c2a26; --muted:#6f6a60; --paper:#fffdf6; --line:#e6dfcc; --green:#2e8b57; --red:#d64545; --orange:#e48a00; --blue:#2f6fd0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f4efe1; color:var(--ink); font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif; }
+  main { max-width:900px; margin:0 auto; padding:20px 20px 40px; }
+  h1 { margin:0 0 4px; font-size:clamp(26px,3.4vw,38px); }
+  .sub { margin:0 0 16px; color:var(--muted); }
+  details { background:#fff; border:1px solid var(--line); border-radius:16px; padding:10px 16px; margin-bottom:16px; }
+  summary { cursor:pointer; font-weight:700; }
+  textarea { width:100%; min-height:150px; font:inherit; font-size:18px; line-height:1.7; padding:10px 12px; border:1px solid var(--line); border-radius:12px; margin-top:10px; }
+  .warn { background:#fff1d6; border:1px solid #f0c674; color:#7a4b00; padding:10px 14px; border-radius:12px; margin-bottom:14px; }
+  .card { background:var(--paper); border:2px solid var(--line); border-radius:24px; padding:22px; box-shadow:0 8px 24px rgba(80,60,20,.08); }
+  .progress { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:18px; margin-bottom:12px; }
+  .dots { display:flex; gap:6px; }
+  .dots span { width:16px; height:16px; border-radius:50%; background:#e7e0cc; }
+  .dots span.ok { background:var(--green); } .dots span.no { background:var(--red); } .dots span.cur { outline:3px solid var(--blue); outline-offset:1px; }
+  .listen { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  button { font:inherit; font-size:19px; font-weight:700; border:0; border-radius:14px; padding:12px 22px; cursor:pointer; background:#ece4cf; color:var(--ink); }
+  button.main { background:var(--blue); color:#fff; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .answer { width:100%; font:inherit; font-size:clamp(24px,3.4vw,34px); padding:14px 16px; border:3px solid #d8cfb6; border-radius:16px; background:#fff;
+    background-image:repeating-linear-gradient(90deg,transparent 0 1.1em,#f1ead7 1.1em calc(1.1em + 1px)); }
+  .answer:focus { outline:none; border-color:var(--blue); }
+  .row { display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
+  .result { margin-top:18px; font-size:clamp(22px,3vw,30px); line-height:1.9; }
+  .result p { margin:4px 0; }
+  .result small { display:block; font-size:16px; color:var(--muted); }
+  .bad { color:var(--red); background:#fde3e3; border-radius:4px; text-decoration:line-through; text-decoration-thickness:2px; }
+  .miss { color:var(--orange); background:#fff0cf; border-radius:4px; font-weight:800; }
+  .sp { display:inline-block; min-width:.7em; text-align:center; }
+  .verdict { font-weight:800; font-size:26px; }
+  .verdict.ok { color:var(--green); } .verdict.no { color:var(--red); }
+  .end { text-align:center; padding:10px 0; }
+  .end .score { font-size:64px; font-weight:800; color:var(--blue); margin:6px 0; }
+  .legend { font-size:15px; color:var(--muted); margin-top:8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>✏️ 받아쓰기 연습</h1>
+  <p class="sub">컴퓨터가 읽어 주는 문장을 듣고 그대로 적어 보세요.</p>
+  <div class="warn" id="voiceWarn" hidden></div>
+  <details id="setup">
+    <summary>선생님: 연습할 문장 고치기 (한 줄에 한 문장)</summary>
+    <textarea id="sentences">우리는 운동장에서 공놀이를 했어요.
+엄마가 맛있는 김밥을 싸 주셨다.
+강아지가 꼬리를 흔들며 달려왔다.
+비가 와서 우산을 쓰고 학교에 갔다.
+할머니 댁 마당에 꽃이 활짝 피었다.</textarea>
+  </details>
+  <section class="card" id="card">
+    <div class="progress"><span id="count">준비됐나요?</span><div class="dots" id="dots"></div></div>
+    <div id="practice" hidden>
+      <div class="listen">
+        <button type="button" class="main" id="again">🔊 다시 듣기</button>
+        <button type="button" id="slow">🐢 천천히 듣기</button>
+      </div>
+      <input class="answer" id="answer" autocomplete="off" spellcheck="false" placeholder="여기에 적어요" aria-label="받아쓴 문장">
+      <div class="row">
+        <button type="button" class="main" id="check">확인</button>
+        <button type="button" id="next" hidden>다음 문장 →</button>
+      </div>
+      <div class="result" id="result"></div>
+    </div>
+    <div class="end" id="start">
+      <button type="button" class="main" id="startBtn" style="font-size:24px;padding:16px 40px">▶ 시작하기</button>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let list = [], idx = 0, results = [], koVoice = null, round = [];
+
+  function pickVoice() {
+    const voices = speechSynthesis.getVoices();
+    koVoice = voices.find(v => /^ko/i.test(v.lang)) || null;
+    if (!('speechSynthesis' in window)) showWarn('이 브라우저는 문장 읽어 주기를 지원하지 않아요. 최신 Chrome이나 Edge로 열어 주세요.');
+    else if (voices.length && !koVoice) showWarn('이 컴퓨터에 한국어 목소리가 없어요. Windows 설정 → 시간 및 언어 → 음성에서 한국어 음성을 추가하면 들을 수 있어요.');
+    else $('voiceWarn').hidden = true;
+  }
+  function showWarn(t) { $('voiceWarn').textContent = '⚠️ ' + t; $('voiceWarn').hidden = false; }
+  if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } else pickVoice();
+
+  function speak(text, rate) {
+    if (!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ko-KR'; if (koVoice) u.voice = koVoice; u.rate = rate;
+    speechSynthesis.speak(u);
+  }
+
+  // 글자 단위 비교 (띄어쓰기도 글자로 봅니다)
+  function diff(a, b) {   // a = 바른 문장, b = 쓴 문장
+    const n = a.length, m = b.length, L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    const ops = []; let i = 0, j = 0;
+    while (i < n && j < m) {
+      if (a[i] === b[j]) { ops.push(['=', a[i]]); i++; j++; }
+      else if (L[i + 1][j] >= L[i][j + 1]) ops.push(['-', a[i++]]);
+      else ops.push(['+', b[j++]]);
+    }
+    while (i < n) ops.push(['-', a[i++]]);
+    while (j < m) ops.push(['+', b[j++]]);
+    return ops;
+  }
+  const esc = c => c.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const show = (c, cls, spaceMark) => c === ' ' ? `<span class="sp ${cls}" title="띄어쓰기">${spaceMark}</span>` : `<span class="${cls}">${esc(c)}</span>`;
+  const norm = s => s.trim().replace(/\s+/g, ' ').replace(/[.!?。]+$/, '');
+
+  function startRound(items) {
+    round = items; idx = 0; results = [];
+    $('start').hidden = true; $('practice').hidden = false; $('setup').open = false;
+    renderDots(); ask();
+  }
+  function renderDots() {
+    $('dots').innerHTML = round.map((_, i) => `<span class="${results[i] === true ? 'ok' : results[i] === false ? 'no' : i === idx ? 'cur' : ''}"></span>`).join('');
+  }
+  function ask() {
+    $('count').textContent = `${idx + 1} / ${round.length} 번째 문장`;
+    $('answer').value = ''; $('answer').disabled = false; $('answer').focus();
+    $('result').innerHTML = ''; $('check').hidden = false; $('next').hidden = true;
+    renderDots();
+    setTimeout(() => speak(round[idx], 0.9), 250);
+  }
+  function check() {
+    const right = round[idx], mine = $('answer').value;
+    if (!mine.trim()) { $('answer').focus(); return; }
+    const a = norm(right), b = norm(mine), ok = a === b;
+    results[idx] = ok;
+    const ops = diff(a, b);
+    const mineHtml = ops.filter(o => o[0] !== '-').map(o => o[0] === '+' ? show(o[1], 'bad', '∧') : esc(o[1])).join('');
+    const rightHtml = ops.filter(o => o[0] !== '+').map(o => o[0] === '-' ? show(o[1], 'miss', '∨') : esc(o[1])).join('');
+    $('result').innerHTML = ok
+      ? `<p class="verdict ok">⭕ 정확해요!</p><p>${esc(right)}</p>`
+      : `<p class="verdict no">다시 보아요</p><p><small>내가 쓴 문장 (빨간 글자는 고칠 곳, ∧는 띄우지 않아야 할 곳)</small>${mineHtml}</p>
+         <p><small>바른 문장 (주황 글자는 빠뜨리거나 다르게 쓴 곳, ∨는 띄어 써야 할 곳)</small>${rightHtml}</p>`;
+    $('answer').disabled = true; $('check').hidden = true; $('next').hidden = false; $('next').focus();
+    $('next').textContent = idx === round.length - 1 ? '결과 보기 →' : '다음 문장 →';
+    renderDots();
+  }
+  function next() {
+    if (idx < round.length - 1) { idx++; ask(); return; }
+    const right = results.filter(Boolean).length, wrong = round.filter((_, i) => !results[i]);
+    $('practice').hidden = true; $('start').hidden = false;
+    $('count').textContent = '끝!'; renderDots();
+    $('start').innerHTML = `<p style="font-size:22px;margin:0">${round.length}문장 중</p><p class="score">${right}개 맞혔어요</p>
+      ${wrong.length ? `<button type="button" class="main" id="retry">틀린 ${wrong.length}문장만 다시 연습</button> ` : '<p style="font-size:22px">🎉 모두 맞혔어요!</p>'}
+      <button type="button" id="restart">처음부터 다시</button>`;
+    if (wrong.length) $('retry').onclick = () => startRound(wrong);
+    $('restart').onclick = () => startRound(read());
+  }
+  const read = () => $('sentences').value.split('\n').map(s => s.trim()).filter(Boolean);
+
+  $('startBtn').onclick = () => { const items = read(); if (!items.length) { $('setup').open = true; return; } startRound(items); };
+  $('again').onclick = () => speak(round[idx], 0.9);
+  $('slow').onclick = () => speak(round[idx], 0.55);
+  $('check').onclick = check;
+  $('next').onclick = next;
+  $('answer').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); check(); } });
+})();
+</script>
+</body>
+</html>

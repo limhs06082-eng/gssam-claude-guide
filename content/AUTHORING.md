@@ -92,6 +92,7 @@ import 없이 바로 쓴다. **prop 값은 반드시 문자열("...")로만 쓴�
 | `<ScreenGuide>` | 화면 요소 ①②③ 목록. 안에는 마크다운 번호 목록 | 없음 |
 | `<Screenshot>` | 이 사이트 자신의 화면 이미지. 클릭하면 확대 | `src` `alt` `caption?` |
 | `<Figure>` | 개념을 정리한 그림(흐름도·비교도·장면). 클릭하면 확대 | `src` `alt` `caption?` |
+| `<Demo>` | 바이브코딩으로 만든 예시. 화면을 누르면 예시가 새 탭에서 열림. 파일은 `public/demos/`, 화면은 `public/screenshots/demos/`(`node scripts/capture-demos.mjs`로 찍음) | `src` `image` `alt` `caption?` |
 | `<Success>` | 이렇게 나오면 성공입니다 | `title?` |
 | `<Troubleshoot>` + `<Problem>` | 잘 안 된다면 | `Problem title` (필수) |
 | `<Warning>` | 주의. 빨간색은 `variant="danger"`로, 데이터 손실 같은 실제 위험에만 | `title?` `variant?` |

@@ -2,6 +2,7 @@ import type { ComponentProps } from "react";
 import Link from "next/link";
 import { Analogy, Note, TeacherTip } from "@/components/learning/callout";
 import { Choice, Option } from "@/components/learning/choice";
+import { Demo } from "@/components/learning/demo";
 import { PromptBox } from "@/components/learning/prompt-box";
 import { ScreenGuide } from "@/components/learning/screen-guide";
 import { Figure, Screenshot } from "@/components/learning/screenshot";
@@ -51,6 +52,7 @@ export const mdxComponents = {
   ScreenGuide,
   Screenshot,
   Figure,
+  Demo,
   Success,
   Troubleshoot,
   Problem,

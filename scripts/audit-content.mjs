@@ -24,7 +24,7 @@ const CONTENT = path.join(ROOT, "content");
 /** 배경색이나 테두리를 가져 "상자"로 보이는 컴포넌트 */
 const BOXED = ["Analogy", "TeacherTip", "PromptBox", "Warning", "Choice"];
 /** 상자가 아닌 컴포넌트 */
-const FLAT = ["Steps", "ScreenGuide", "Troubleshoot", "Success", "Screenshot", "Figure", "Note"];
+const FLAT = ["Steps", "ScreenGuide", "Troubleshoot", "Success", "Screenshot", "Figure", "Demo", "Note"];
 
 const pages = [];
 for (const p of getAllPages()) {

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>리듬 만들기 판</title>
+<style>
+  :root { --bg:#1a1530; --panel:#251e44; --ink:#f6f2ff; --muted:#b5a9db; --off:#3a3160; --beat:#4a3f78; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:linear-gradient(160deg,#2b1f55,var(--bg)); color:var(--ink); font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif; }
+  header { padding:18px 24px 6px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+  h1 { margin:0; font-size:clamp(24px,3vw,36px); }
+  header p { margin:0; color:var(--muted); }
+  .board { max-width:1200px; margin:10px auto; padding:16px; background:var(--panel); border-radius:28px; overflow-x:auto; }
+  .row { display:grid; grid-template-columns:110px repeat(16, minmax(44px,1fr)); gap:6px; margin-bottom:8px; align-items:center; min-width:860px; }
+  .name { font-size:18px; font-weight:700; display:flex; align-items:center; gap:6px; }
+  .cell { aspect-ratio:1; min-height:44px; border:0; border-radius:12px; background:var(--off); cursor:pointer; transition:transform .06s, background .1s, box-shadow .1s; touch-action:manipulation; }
+  .cell.beat { background:var(--beat); }
+  .cell.on { background:var(--c); box-shadow:0 0 14px var(--c); }
+  .cell.now { outline:3px solid #fff; outline-offset:1px; transform:scale(1.07); }
+  .cell.on.now { filter:brightness(1.35); }
+  .steps { display:grid; grid-template-columns:110px repeat(16, minmax(44px,1fr)); gap:6px; min-width:860px; color:var(--muted); font-size:13px; text-align:center; margin-top:2px; }
+  .controls { max-width:1200px; margin:0 auto; padding:6px 16px 26px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  button.act { font:inherit; font-size:19px; font-weight:700; border:0; border-radius:999px; padding:13px 24px; cursor:pointer; background:#efe7ff; color:#2b1f55; }
+  button.play { background:#ff5fa2; color:#fff; min-width:150px; }
+  button.ghost { background:transparent; color:var(--ink); border:2px solid #5a4d90; }
+  .tempo { display:flex; align-items:center; gap:10px; font-size:18px; flex:1; min-width:260px; }
+  .tempo input { flex:1; height:36px; accent-color:#ff5fa2; }
+  .tempo b { min-width:88px; font-variant-numeric:tabular-nums; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🥁 리듬 만들기 판</h1>
+  <p>칸을 눌러 켜고 끄고, 재생으로 들어 보세요. 소리는 브라우저가 직접 만들어요.</p>
+</header>
+<div class="board" id="board"></div>
+<div class="controls">
+  <button class="act play" id="play" type="button">▶ 재생</button>
+  <div class="tempo"><label for="bpm">빠르기</label><input id="bpm" type="range" min="60" max="160" value="100"><b id="bpmVal">100 BPM</b></div>
+  <button class="act" type="button" data-preset="basic">기본 8비트</button>
+  <button class="act" type="button" data-preset="fun">신나는 리듬</button>
+  <button class="act" type="button" id="random">🎲 무작위로 만들기</button>
+  <button class="act ghost" type="button" id="clear">모두 지우기</button>
+</div>
+<script>
+(() => {
+  const TRACKS = [
+    { key: 'kick', name: '큰북', icon: '🔴', color: '#ff5f6d' },
+    { key: 'snare', name: '작은북', icon: '🟠', color: '#ffb547' },
+    { key: 'hat', name: '하이햇', icon: '🟡', color: '#5fe3c0' },
+    { key: 'clap', name: '손뼉', icon: '👏', color: '#7fa8ff' }
+  ];
+  const PRESETS = {
+    basic: ['1000000010000000', '0000100000001000', '1010101010101010', '0000000000000000'],
+    fun:   ['1000001010100000', '0000100000001001', '1011101110111011', '0000100100001000']
+  };
+  const grid = TRACKS.map(() => Array(16).fill(false));
+  const board = document.getElementById('board');
+  const cells = [];
+
+  TRACKS.forEach((t, r) => {
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = `<div class="name">${t.icon} ${t.name}</div>`;
+    cells[r] = [];
+    for (let s = 0; s < 16; s++) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'cell' + (Math.floor(s / 4) % 2 ? '' : ' beat');
+      b.style.setProperty('--c', t.color);
+      b.setAttribute('aria-label', `${t.name} ${s + 1}번째 칸`);
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('pointerdown', e => { e.preventDefault(); toggle(r, s); });
+      b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(r, s); } });
+      row.appendChild(b); cells[r][s] = b;
+    }
+    board.appendChild(row);
+  });
+  const steps = document.createElement('div'); steps.className = 'steps';
+  steps.innerHTML = '<div></div>' + Array.from({ length: 16 }, (_, i) => `<div>${i % 4 === 0 ? i / 4 + 1 + '박' : '·'}</div>`).join('');
+  board.appendChild(steps);
+
+  function paint() { grid.forEach((row, r) => row.forEach((on, s) => { cells[r][s].classList.toggle('on', on); cells[r][s].setAttribute('aria-pressed', on); })); }
+  function toggle(r, s) { grid[r][s] = !grid[r][s]; paint(); if (grid[r][s]) { ensureAudio(); sound(r, ctx.currentTime); } }
+  function load(p) { p.forEach((str, r) => [...str].forEach((c, s) => grid[r][s] = c === '1')); paint(); }
+
+  // ---- 소리 만들기 (녹음 파일 없이 Web Audio로 합성) ----
+  let ctx, noiseBuf, master;
+  function ensureAudio() {
+    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0.8; master.connect(ctx.destination);
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  function noise(t, dur, type, freq, q, vol) {
+    const src = ctx.createBufferSource(); src.buffer = noiseBuf;
+    const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+    const g = ctx.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    src.connect(f).connect(g).connect(master); src.start(t); src.stop(t + dur + 0.02);
+  }
+  function sound(r, t) {
+    const key = TRACKS[r].key;
+    if (key === 'kick') {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.35);
+      g.gain.setValueAtTime(1, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+      o.connect(g).connect(master); o.start(t); o.stop(t + 0.42);
+    } else if (key === 'snare') {
+      noise(t, 0.18, 'highpass', 1200, 0.7, 0.7);
+      const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = 190;
+      g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+      o.connect(g).connect(master); o.start(t); o.stop(t + 0.14);
+    } else if (key === 'hat') {
+      noise(t, 0.05, 'highpass', 7000, 0.8, 0.35);
+    } else {
+      [0, 0.012, 0.024].forEach(d => noise(t + d, 0.02, 'bandpass', 1500, 1.2, 0.8));
+      noise(t + 0.03, 0.14, 'bandpass', 1500, 1, 0.6);
+    }
+  }
+
+  // ---- 박자 맞춰 미리 예약하기 ----
+  let playing = false, step = 0, nextTime = 0, timer = null;
+  const queue = [];
+  const sixteenth = () => 60 / +document.getElementById('bpm').value / 4;
+  function scheduler() {
+    while (nextTime < ctx.currentTime + 0.1) {
+      for (let r = 0; r < TRACKS.length; r++) if (grid[r][step]) sound(r, nextTime);
+      queue.push({ step, time: nextTime });
+      nextTime += sixteenth(); step = (step + 1) % 16;
+    }
+  }
+  let shown = -1;
+  function draw() {
+    if (!playing) return;
+    while (queue.length && queue[0].time <= ctx.currentTime) {
+      const s = queue.shift().step;
+      if (shown >= 0) cells.forEach(row => row[shown].classList.remove('now'));
+      cells.forEach(row => row[s].classList.add('now')); shown = s;
+    }
+    requestAnimationFrame(draw);
+  }
+  function start() {
+    ensureAudio(); playing = true; step = 0; nextTime = ctx.currentTime + 0.06; queue.length = 0;
+    timer = setInterval(scheduler, 25); scheduler(); requestAnimationFrame(draw);
+    document.getElementById('play').textContent = '■ 멈춤';
+  }
+  function stop() {
+    playing = false; clearInterval(timer);
+    if (shown >= 0) cells.forEach(row => row[shown].classList.remove('now')); shown = -1;
+    document.getElementById('play').textContent = '▶ 재생';
+  }
+  document.getElementById('play').addEventListener('click', () => playing ? stop() : start());
+  document.getElementById('bpm').addEventListener('input', e => document.getElementById('bpmVal').textContent = e.target.value + ' BPM');
+  document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => load(PRESETS[b.dataset.preset])));
+  document.getElementById('clear').addEventListener('click', () => { grid.forEach(r => r.fill(false)); paint(); });
+  document.getElementById('random').addEventListener('click', () => {
+    const odds = [0.25, 0.18, 0.55, 0.12];
+    grid.forEach((row, r) => row.forEach((_, s) => row[s] = Math.random() < odds[r] + (s % 4 === 0 && r === 0 ? 0.5 : 0)));
+    grid[0][0] = true; paint();
+  });
+  document.addEventListener('keydown', e => { if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); playing ? stop() : start(); } });
+  load(PRESETS.basic);
+})();
+</script>
+</body>
+</html>

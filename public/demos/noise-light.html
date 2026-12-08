@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>소음 신호등</title>
+<style>
+  :root { --bg:#14181c; --panel:#1f262c; --ink:#f3f1ea; --muted:#a9b3ad; --green:#2fd27a; --yellow:#ffc93c; --red:#ff5a4e; --off:#323b42; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--ink); font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif; display:flex; flex-direction:column; align-items:center; }
+  header { width:100%; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px 28px; flex-wrap:wrap; }
+  h1 { margin:0; font-size:clamp(26px,3.4vw,40px); }
+  .privacy { margin:0; color:var(--muted); font-size:clamp(15px,1.6vw,19px); }
+  main { flex:1; width:100%; max-width:1200px; display:grid; grid-template-columns:minmax(220px,340px) 1fr; gap:36px; align-items:center; padding:8px 28px 28px; }
+  .light { background:#0c0f12; border:6px solid #2b3238; border-radius:60px; padding:28px; display:grid; gap:24px; justify-items:center; box-shadow:0 20px 60px rgba(0,0,0,.45); }
+  .lamp { width:min(24vh,220px); aspect-ratio:1; border-radius:50%; background:var(--off); transition:background .35s, box-shadow .35s, transform .35s; }
+  .lamp.on.red { background:var(--red); box-shadow:0 0 70px 10px rgba(255,90,78,.65); transform:scale(1.04); }
+  .lamp.on.yellow { background:var(--yellow); box-shadow:0 0 70px 10px rgba(255,201,60,.6); transform:scale(1.04); }
+  .lamp.on.green { background:var(--green); box-shadow:0 0 70px 10px rgba(47,210,122,.6); transform:scale(1.04); }
+  .side { display:grid; gap:22px; }
+  .status { font-size:clamp(40px,6vw,84px); font-weight:800; line-height:1.1; }
+  .timer-box { background:var(--panel); border-radius:28px; padding:22px 28px; }
+  .label { color:var(--muted); font-size:clamp(17px,1.8vw,22px); }
+  .timer { font-size:clamp(64px,10vw,150px); font-weight:800; font-variant-numeric:tabular-nums; line-height:1; margin:6px 0; }
+  .best { font-size:clamp(20px,2.2vw,28px); }
+  .meter { position:relative; height:44px; background:var(--panel); border-radius:22px; overflow:hidden; }
+  .meter .fill { position:absolute; inset:0 auto 0 0; width:0; background:linear-gradient(90deg,var(--green),var(--yellow),var(--red)); transition:width .08s linear; }
+  .meter .mark { position:absolute; top:0; bottom:0; width:4px; background:#fff; opacity:.85; }
+  .meter .avg { position:absolute; top:6px; bottom:6px; width:10px; border-radius:5px; background:#fff; box-shadow:0 0 0 3px rgba(0,0,0,.4); transition:left .2s; }
+  .sliders { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .sliders label { display:grid; gap:6px; font-size:clamp(16px,1.6vw,20px); color:var(--muted); }
+  input[type=range] { width:100%; height:34px; accent-color:var(--yellow); }
+  #redLimit { accent-color:var(--red); }
+  .controls { display:flex; gap:12px; flex-wrap:wrap; }
+  button { font:inherit; font-size:clamp(18px,1.8vw,22px); font-weight:700; border:0; border-radius:999px; padding:14px 30px; cursor:pointer; background:var(--ink); color:var(--bg); }
+  button.ghost { background:transparent; color:var(--ink); border:2px solid #4a555d; }
+  .msg { color:var(--yellow); min-height:1.4em; font-size:18px; margin:0; }
+  @media (max-width:760px){ main{grid-template-columns:1fr;} .light{grid-template-columns:repeat(3,1fr); border-radius:40px; padding:18px;} .lamp{width:100%;} }
+</style>
+</head>
+<body>
+<header>
+  <h1>🚦 소음 신호등</h1>
+  <p class="privacy">🔒 소리의 크기만 잽니다. 소리를 녹음하거나 저장하지 않습니다.</p>
+</header>
+<main>
+  <div class="light" aria-hidden="true">
+    <div class="lamp red" id="lampRed"></div>
+    <div class="lamp yellow" id="lampYellow"></div>
+    <div class="lamp green" id="lampGreen"></div>
+  </div>
+  <section class="side">
+    <div class="status" id="status" aria-live="polite">시작을 눌러 주세요</div>
+    <div class="timer-box">
+      <div class="label">조용한 시간</div>
+      <div class="timer" id="timer">0:00</div>
+      <div class="best">오늘 가장 길게 조용했던 기록 <strong id="best">0:00</strong></div>
+    </div>
+    <div>
+      <div class="label">지금 소리 크기 <span id="levelText"></span></div>
+      <div class="meter" id="meter"><div class="fill" id="fill"></div><div class="mark" id="markY"></div><div class="mark" id="markR"></div><div class="avg" id="avg"></div></div>
+    </div>
+    <div class="sliders">
+      <label>노랑이 되는 기준 <strong id="yVal"></strong><input id="yellowLimit" type="range" min="5" max="90" value="35"></label>
+      <label>빨강이 되는 기준 <strong id="rVal"></strong><input id="redLimit" type="range" min="10" max="99" value="60"></label>
+    </div>
+    <div class="controls">
+      <button id="startBtn" type="button">▶ 시작</button>
+      <button id="resetBtn" class="ghost" type="button">타이머 0으로</button>
+    </div>
+    <p class="msg" id="msg"></p>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const todayKey = 'noise-light-best-' + new Date().toISOString().slice(0, 10);
+  let best = Number(localStorage.getItem(todayKey) || 0);   // 시간 기록(초)만 저장
+  let ctx, analyser, data, stream, running = false;
+  let samples = [];          // 최근 1초 동안의 소리 크기
+  let state = null, quietMs = 0, lastTick = 0;
+
+  const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  $('best').textContent = fmt(best);
+
+  function syncSliders() {
+    let y = +$('yellowLimit').value, r = +$('redLimit').value;
+    if (r <= y) { r = Math.min(99, y + 5); $('redLimit').value = r; }
+    $('yVal').textContent = y; $('rVal').textContent = r;
+    $('markY').style.left = y + '%'; $('markR').style.left = r + '%';
+  }
+  $('yellowLimit').oninput = syncSliders; $('redLimit').oninput = syncSliders; syncSliders();
+
+  function setState(next) {
+    if (next === state) return;
+    state = next;
+    for (const c of ['Red', 'Yellow', 'Green']) $('lamp' + c).classList.toggle('on', c.toLowerCase() === next);
+    $('status').textContent = { green: '좋아요, 조용해요', yellow: '조금 시끄러워요', red: '너무 시끄러워요!' }[next];
+    if (next === 'red') quietMs = 0;
+  }
+
+  async function start() {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    } catch (e) {
+      $('msg').textContent = '마이크를 쓸 수 없어요. 주소창 옆 자물쇠 아이콘에서 마이크를 허용해 주세요.';
+      return;
+    }
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = ctx.createMediaStreamSource(stream);
+    analyser = ctx.createAnalyser();
+    analyser.fftSize = 1024;
+    data = new Float32Array(analyser.fftSize);
+    src.connect(analyser);           // 스피커로 내보내지 않고 크기만 읽습니다
+    running = true; lastTick = performance.now(); samples = [];
+    $('startBtn').textContent = '■ 멈춤'; $('msg').textContent = '';
+    requestAnimationFrame(loop);
+  }
+
+  function stop() {
+    running = false;
+    stream && stream.getTracks().forEach(t => t.stop());
+    ctx && ctx.close();
+    $('startBtn').textContent = '▶ 시작'; $('status').textContent = '멈췄어요';
+    state = null; ['Red', 'Yellow', 'Green'].forEach(c => $('lamp' + c).classList.remove('on'));
+  }
+
+  function loop(now) {
+    if (!running) return;
+    analyser.getFloatTimeDomainData(data);
+    let sum = 0; for (const v of data) sum += v * v;
+    const rms = Math.sqrt(sum / data.length);
+    // 소리 세기(dB)를 0~100 눈금으로 바꿉니다. -60dB 이하 = 0, 0dB = 100
+    const level = Math.max(0, Math.min(100, (20 * Math.log10(rms + 1e-8) + 60) / 60 * 100));
+    samples.push({ t: now, v: level });
+    while (samples.length && now - samples[0].t > 1000) samples.shift();
+    const avg = samples.reduce((a, s) => a + s.v, 0) / samples.length;
+
+    $('fill').style.width = level + '%';
+    $('avg').style.left = `calc(${avg}% - 5px)`;
+    $('levelText').textContent = `(1초 평균 ${Math.round(avg)})`;
+
+    const y = +$('yellowLimit').value, r = +$('redLimit').value;
+    setState(avg >= r ? 'red' : avg >= y ? 'yellow' : 'green');
+
+    const dt = now - lastTick; lastTick = now;
+    if (state === 'green') quietMs += dt;          // 노랑일 때는 멈춰 있고, 빨강이면 0부터
+    const sec = quietMs / 1000;
+    $('timer').textContent = fmt(sec);
+    if (sec > best + 0.5) { best = Math.floor(sec); $('best').textContent = fmt(best); localStorage.setItem(todayKey, best); }
+    requestAnimationFrame(loop);
+  }
+
+  $('startBtn').onclick = () => running ? stop() : start();
+  $('resetBtn').onclick = () => { quietMs = 0; $('timer').textContent = '0:00'; };
+  if (!navigator.mediaDevices) $('msg').textContent = '이 브라우저에서는 마이크를 쓸 수 없어요. 최신 Chrome이나 Edge로 열어 주세요.';
+})();
+</script>
+</body>
+</html>

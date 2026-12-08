@@ -157,6 +157,7 @@ export const courses: NavCourse[] = [
         title: "시작하기",
         pages: [
           { slug: "what-is-vibe-coding", title: "바이브코딩이란?" },
+          { slug: "wow-examples", title: "이런 것도 만들 수 있어요" },
           { slug: "what-is-claude-code", title: "Claude Code란?" },
           { slug: "app-vs-cli", title: "Claude Code 앱과 CLI의 차이" },
           { slug: "getting-started", title: "Claude Code 앱 시작하기" },

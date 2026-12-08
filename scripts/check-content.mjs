@@ -36,6 +36,7 @@ const ALLOWED_COMPONENTS = new Set([
   "ScreenGuide",
   "Screenshot",
   "Figure",
+  "Demo",
   "Success",
   "Troubleshoot",
   "Problem",
@@ -140,6 +141,23 @@ for (const course of targetCourses) {
         }
       }
       if (!alt || alt.trim().length < 10) err(rel, `<${m[1]}>의 alt 가 없거나 너무 짧습니다. 그림을 못 보는 사람도 내용을 알 수 있게 쓰세요`);
+    }
+
+    // 바이브코딩 예시: 예시 HTML과 화면 이미지가 모두 있어야 한다
+    for (const m of body.matchAll(/<Demo\b([^>]*)\/>/g)) {
+      for (const key of ["src", "image"]) {
+        const v = new RegExp(`\\b${key}="([^"]+)"`).exec(m[1])?.[1];
+        if (!v) err(rel, `<Demo>에 ${key} 가 없습니다`);
+        else {
+          try {
+            await fs.access(path.join(ROOT, "public", v));
+          } catch {
+            err(rel, `<Demo>의 파일이 없습니다: public${v}`);
+          }
+        }
+      }
+      const alt = /\balt="([^"]*)"/.exec(m[1])?.[1];
+      if (!alt || alt.trim().length < 10) err(rel, "<Demo>의 alt 가 없거나 너무 짧습니다");
     }
 
     // 내부 링크
