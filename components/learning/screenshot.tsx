@@ -25,9 +25,12 @@ function ZoomableImage({
   className,
   frameClassName,
   imgProps,
+  wideOnPhone = false,
 }: ZoomableImageProps & {
   frameClassName?: string;
   imgProps?: { width?: number; height?: number };
+  /** 휴대폰에서 확대 창을 화면 가득 열고 그림을 화면 두 배 폭으로 보여 준다(옆으로 밀어 보기). */
+  wideOnPhone?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const url = src.startsWith("/") ? withBase(src) : src;
@@ -48,15 +51,42 @@ function ZoomableImage({
           확대
         </span>
       </button>
-      {caption ? (
+      {caption || wideOnPhone ? (
         <figcaption className="mt-2 text-[0.875rem] leading-relaxed text-muted-foreground">
           {caption}
+          {/* 터치 화면에는 hover가 없어 확대 표시가 보이지 않는다. 그림을 가리지 않게 캡션 줄에 둔다. */}
+          {wideOnPhone ? (
+            <span aria-hidden className={cn("hidden items-center gap-1 pointer-coarse:flex", caption && "mt-0.5")}>
+              <ZoomInIcon className="size-3.5" />
+              눌러서 크게 보기
+            </span>
+          ) : null}
         </figcaption>
       ) : null}
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-[min(96vw,1200px)] p-2 sm:max-w-[min(96vw,1200px)]">
+        <DialogContent
+          className={cn(
+            "max-w-[min(96vw,1200px)] p-2 sm:max-w-[min(96vw,1200px)]",
+            wideOnPhone &&
+              "max-sm:inset-0 max-sm:h-dvh max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:content-center max-sm:rounded-none max-sm:p-0 max-sm:ring-0",
+          )}
+        >
           <DialogTitle className="sr-only">{alt}</DialogTitle>
-          <img src={url} alt={alt} className="block max-h-[85vh] w-auto max-w-full rounded-md object-contain" />
+          <div className={cn(wideOnPhone && "max-sm:overflow-x-auto max-sm:overscroll-x-contain max-sm:bg-[#fbfaf7]")}>
+            <img
+              src={url}
+              alt={alt}
+              className={cn(
+                "block max-h-[85vh] w-auto max-w-full rounded-md object-contain",
+                wideOnPhone && "max-sm:max-h-none max-sm:w-[200vw] max-sm:max-w-none max-sm:rounded-none",
+              )}
+            />
+          </div>
+          {wideOnPhone ? (
+            <p className="hidden px-4 text-center text-[0.8125rem] text-muted-foreground max-sm:block">
+              옆으로 밀어서 보세요. 두 손가락으로 더 크게 볼 수도 있습니다.
+            </p>
+          ) : null}
         </DialogContent>
       </Dialog>
     </figure>
@@ -83,6 +113,7 @@ export function Figure(props: ZoomableImageProps) {
       {...props}
       frameClassName="bg-[#fbfaf7] dark:brightness-[0.88]"
       imgProps={{ width: 1600, height: 900 }}
+      wideOnPhone
     />
   );
 }
