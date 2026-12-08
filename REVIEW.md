@@ -497,3 +497,34 @@ Claude Code 문서의 Projects 페이지와 데스크톱 시작 문서, 도움�
 - Vercel(11월 24~25일): Pro 팀 빌드 요금, Sandbox, AI Gateway. Hobby로 GitHub 저장소를 연결하는 흐름과 무관하다.
 - Firebase JS SDK: 13.4.0(11월 16일) 이후 새 릴리스가 없다. 검색에 나온 Firebase Studio 종료 예고는 사이트가 Firebase Studio를 쓰지 않아 영향이 없다.
 
+**업데이트 점검 (2026-12-08).** 원격 `main`에 11-30 이후 다른 세션의 점검이 없음을 먼저 확인했다. 사실 시트가 근거로 삼는 도움말 13개의 갱신일을 보니
+11개가 11-30 이후 갱신되어(12-01~12-08) 전부 다시 읽었다. 그 밖에 릴리스 노트(claude.com/changelog로 옮겨짐, 12-04가 최신), 제품 소식,
+Claude Code 변경 기록(2.1.336~2.1.339)과 데스크톱 Code 탭 문서, Vercel 변경 기록, Firebase JS SDK 릴리스 노트를 확인했다. 반영한 것은 다음과 같다.
+
+- **새 모습(new look, 베타).** 웹·데스크톱의 왼쪽 메뉴가 새 대화·최근·프로젝트·라이브러리(Library)·둘러보기(Explore)로 바뀌는 화면이
+  Free·Pro·Max·Ultra에 차례대로 열리고 있다. 아티팩트는 라이브러리로, 예약 작업·커넥터·스킬은 둘러보기로 옮겨졌고, 서식은 새 대화 옆 화살표에서 고른다.
+  사이트는 다섯 곳에서 "왼쪽 메뉴의 아티팩트", "왼쪽 메뉴의 예약됨"이라고 적고 있어 새 모습 계정은 메뉴를 찾지 못한다.
+  통합 화면 때처럼 설명은 한 곳에 모았다: `chat/screen-tour`에 "왼쪽 메뉴가 다르게 보인다면" 절(옮겨 간 자리 표, 확인하는 법, 되돌리는 법)과 문제 해결 항목을 넣고,
+  `cowork/one-claude`, `features/docs-and-slides`, `features/sheets-and-whiteboards`, `features/scheduled-tasks`에는 새 모습에서의 위치를 한 구절씩 더해 그 페이지로 보냈다.
+  이 사이트의 "새 화면"(Chat·Cowork 통합)과 헷갈리지 않게 "새 모습"으로 구분해 부르고, 한국어 메뉴 이름을 확인하지 못해 영어 이름을 괄호로 함께 적었다.
+  근거: https://support.claude.com/en/articles/18694317 , https://support.claude.com/en/articles/17153992 , https://support.claude.com/en/articles/18324300
+- **앱으로 설치의 Linux 지원.** `features/install-as-app`의 "Windows와 Mac"을 "Windows, Mac, Linux"로 고치고, 메뉴가 바로 안 보이면 세부 정보(Details) 아래를 보라는 안내를 더했다.
+  근거: https://support.claude.com/en/articles/18516354
+- **음성 모드의 베타 표기.** 도움말에서 기능 전체의 베타 표기가 빠지고 영어 외 언어만 베타로 남았다. `features/voice`의 "아직 베타인 기능"을
+  "한국어처럼 영어가 아닌 언어는 아직 베타"로 고치고 Apple Watch(12-01, 모든 요금제)를 한 구절 더했다. 근거: https://support.claude.com/en/articles/11101966
+- **새 버전 프로젝트의 범위.** `chat/projects`의 "새 방식 프로젝트는 Code 영역의 프로젝트 메뉴에 보인다"는 문장이 Code에만 있는 것처럼 읽혀,
+  "Chat·Cowork·Code에 차례대로 열리고, 아직이면 대기자 명단에 신청할 수 있다"로 고쳤다. Team·Enterprise 베타(11-30)는 사실 시트에만 적었다.
+  근거: https://support.claude.com/en/articles/9517075
+
+확인했지만 바꾸지 않은 것은 다음과 같다.
+
+- 통합 화면 도움말: 첫머리가 "Pro·Max·Ultra에서 쓸 수 있다"로 바뀌었으나 계정마다 시기가 다르다는 절은 그대로다. 아직 안 되는 것 목록, 권한 기본값, 옮겨 간 메뉴도 같다.
+  Dispatch 종료 예정은 사이트가 Dispatch를 다루지 않아 사실 시트에만 적었다.
+- 예약 작업 도움말: 컴퓨터에서 만든 예약이 클라우드로 자동으로 옮겨지고, 새 화면에서는 대화로 만들고 Schedule을 누른다는 설명이다. 사이트 설명과 같다.
+- Sheets·Whiteboards·아티팩트·안전 수칙·깊이 조사·시크릿 대화·스킬 도움말: 새 모습 경로 추가 외에는 요금제(Sheets·Whiteboards는 유료 베타, Docs·Slides는 모든 요금제),
+  삭제 보호(연결한 폴더만, 컴퓨터 사용은 제외), 휴대폰 깊이 조사는 웹만 찾는다는 점 모두 사이트와 같다.
+- 릴리스 노트의 claude.ai/design 독립 사이트 종료(12-14), Claude Science 통합, Data 서식, 휴대폰 카드, Sonnet 4.6 모델 선택 메뉴 제외(12-08), 조직용 관리 기능: 사이트가 다루지 않는다.
+- Claude Code 2.1.336~2.1.339: 자동 모드의 내장 안전 검사 종료 예고, Linux·Windows Arm의 `/desktop`, VS Code 새 모습 등 개발자용 변경이다.
+  데스크톱 Code 탭 문서(유료 전용, 수동 모드 폴더별 기억, 첫 메시지 전에 모드 확인)는 같다.
+- Vercel(12-04~08): Workflow SDK, Sandbox, AI Gateway 등. GitHub 저장소를 연결해 배포하는 흐름과 무관하다. Firebase JS SDK는 13.4.0(11-16) 이후 새 릴리스가 없다.
+
