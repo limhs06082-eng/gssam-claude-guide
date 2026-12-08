@@ -563,3 +563,31 @@ Claude Code 변경 기록(2.1.336~2.1.339)과 데스크톱 Code 탭 문서, Verc
 
 검증: `npm run check` 164쪽 통과(오류·경고 0), `npm run audit`(이번에 고친 페이지는 모두 상자 4개 이하, 해요체·이모지 0), eslint·tsc 오류 0, `next build` 성공(출력물에 그림 20장).
 개발 서버에서 20쪽 모두 그림 파일이 200으로 불러와지고(30~55KB), 데스크톱·모바일(375px) 모두 가로 스크롤이 없으며, 확대 창과 어두운 화면을 확인했다.
+
+**개념 그림 2차 17장(2026-12-08).** 그림이 없는 159쪽을 훑어, 핵심이 "두세 가지를 구분하거나 관계를 잇는 것"이고 비유(`<Analogy>`)가 이미 있는 쪽을 골랐다.
+이미 있는 그림과 겹치는 쪽(GitHub·재배포·실시간 비교·되돌리기 등)과 화면 둘러보기·문제 해결·따라 만들기 쪽은 뺐다.
+그림은 본문의 비유를 그대로 옮겼다(사물함과 열쇠, 이름표 붙인 상자, 사서의 명부, 교무실 금고, 주문 창구, 서류철과 창고, 클리어파일 등). 위치는 비유 상자 바로 아래, 파일 역할·오류 메시지는 해당 설명 문단 뒤.
+
+| 쪽 | 그림 | 그림 속 핵심 글자 |
+| --- | --- | --- |
+| code/understand-files | html-css-js | 화면 / 꾸밈 / 동작 |
+| code/add-a-button | button-label-action | 이름 + 하는 일 = 버튼 완성 |
+| code/errors-are-not-scary | error-message-parts | 어느 파일 / 몇 번째 줄 / 무엇이 안 맞는지 |
+| code/fix-mobile | pc-vs-mobile | 내용은 그대로, 배치만 다시 |
+| auth/why-login | shared-vs-own-list | 모두 같은 목록 / 사람마다 자기 목록 |
+| auth/per-user-data | owner-tag | 넣을 때 이름표 / 꺼낼 때 내 것만 |
+| database/what-is-crud | crud-four | 만들기·읽기·바꾸기·지우기 |
+| security/what-are-security-rules | rules-librarian | 판단은 데이터베이스 쪽에서 |
+| advanced/serverless-functions | browser-vs-server | 부탁 → 결과만 |
+| advanced/api | api-counter | 주문 창구 / 안은 몰라도 됨 |
+| advanced/file-uploads | db-vs-storage | 위치만 적기 |
+| advanced/git-advanced | git-branch | 합치기 / 버리기 |
+| advanced/multiple-agents | split-agents | 누가 무엇을 먼저 정하기 |
+| cowork/privacy-and-school-data | trim-before-sending | 원본은 따로 / 복사본에서 지우기·바꾸기 |
+| features/incognito | notebook-vs-chalkboard | 목록에 남음 / 목록에 안 남음 |
+| chat/projects | project-clear-file | 모든 대화가 함께 참고 |
+| advanced/cloud | local-vs-cloud | 끄면 멈춤 / 꺼도 계속 |
+
+검수: 17장 모두 원본을 열어 한 자씩 확인했다. `db-vs-storage`의 "숫자"가 "슷자"처럼 세로획 없이 그려져 `textPatches`로 그 줄을 덮었다.
+`notebook-vs-chalkboard`는 "끝나면 지움"이 완전히 사라진다는 뜻으로 읽히지 않게, 캡션에 본문의 주의(Anthropic 쪽 일정 기간 보관, 개인정보 넣지 않기)를 넣었다.
+검증: `npm run check` 164쪽 통과(오류·경고 0), `next build` 성공, 정적 출력물에서 17쪽 모두 200, 그림 파일 17개 모두 200(합계 약 710KB).

@@ -128,6 +128,105 @@
       "id": "mcp-plug",
       "page": "advanced/mcp",
       "prompt": "A diagram based on a power strip analogy. In the center, a horizontal power strip with three identical sockets, labeled under it \"MCP\" and smaller gray text \"같은 규격\". The power strip is outlined in the accent color #A54A28.\nOn the left, a rounded square labeled \"Claude\" connected to the power strip by a cable.\nOn the right, three simple service icons, each with a cable and a plug going into one socket: a calendar icon labeled \"캘린더\", a stacked-papers icon labeled \"문서함\", and a cylinder (database) icon labeled \"데이터베이스\".\nAll plugs look identical, which is the point."
+    },
+    {
+      "id": "html-css-js",
+      "page": "code/understand-files",
+      "prompt": "Three equal columns side by side with generous space between them (no boxes around the columns). Each column shows the SAME very simple web page drawn as a small browser window: a title bar, a heading line, two text lines and one rounded button. Above each window a file name in dark monospace-like text, and below each window one big Korean role word.\nColumn 1 file name: \"index.html\". The page is drawn as bare outlines only (wireframe, no fill). Role word below: \"화면\".\nColumn 2 file name: \"style.css\". The same page now has soft flat fills (#F2F0EC, #E1DDD8) and a small paint brush icon beside the window. Role word below: \"꾸밈\".\nColumn 3 file name: \"script.js\". The same page with a simple hand/finger pressing the button and three short burst lines around the button. Role word below: \"동작\".\nUse the accent color #A54A28 only for the three role words \"화면\", \"꾸밈\", \"동작\". The file names are the only English text allowed."
+    },
+    {
+      "id": "button-label-action",
+      "page": "code/add-a-button",
+      "prompt": "Two rows stacked vertically, separated by a thin light divider line (#E1DDD8).\nTop row (the correct case), left to right: a rounded button with the text \"이메일 보내기\" inside it, with the small label \"이름\" under it; a big plus sign; a simple envelope icon with an arrow flying out of it, with the small label \"하는 일\" under it; an equals sign; a check mark in a circle with the label \"버튼 완성\".\nBottom row (the incomplete case), drawn smaller and in the gray color #69625D: the same rounded button \"이메일 보내기\" with label \"이름\", a plus sign, an empty dashed square with label \"하는 일 없음\", an equals sign, and the label \"눌러도 그대로\".\nUse the accent color #A54A28 only on the envelope icon and its label \"하는 일\" in the top row."
+    },
+    {
+      "id": "error-message-parts",
+      "page": "code/errors-are-not-scary",
+      "prompt": "Left two-thirds: a large rounded message panel drawn like a simple warning notice (outline only, light fill #F2F0EC) with a small warning triangle icon at its top-left. Inside the panel, three horizontal rows of short gray bars that stand for unreadable text (do NOT write any real English words). Each row has a callout line going out to the right edge with a Korean label: row 1 \"어느 파일\", row 2 \"몇 번째 줄\", row 3 \"무엇이 안 맞는지\".\nRight third: a thick arrow pointing right from the panel to a simple person figure sitting at a laptop. Above the arrow the label \"그대로 보여 주기\".\nUse the accent color #A54A28 only on the arrow and its label \"그대로 보여 주기\". The warning triangle is drawn in the dark line color, not red."
+    },
+    {
+      "id": "pc-vs-mobile",
+      "page": "code/fix-mobile",
+      "prompt": "Left: a wide desktop browser window. Inside it, a heading bar across the top and below it two content blocks side by side (each block = a small picture rectangle with two text lines under it). Label under the window: \"PC 화면\".\nCenter: a simple arrow pointing right.\nRight: a tall phone outline drawn with the accent color #A54A28. Inside it the same heading bar and the same two content blocks, now stacked one above the other in a single column, filling the phone width. Label under the phone: \"휴대폰 화면\".\nAt the bottom center, one line of gray text: \"내용은 그대로, 배치만 다시\"."
+    },
+    {
+      "id": "shared-vs-own-list",
+      "page": "auth/why-login",
+      "prompt": "Two halves side by side with a thin vertical divider line (#E1DDD8) between them.\nLeft half heading: \"모두 같은 목록\". Illustration: a big whiteboard on a wall showing a checklist with three lines (check boxes with short gray bars, no readable text), and three simple person figures standing in front of it, all looking at the same board; one of them holds a marker near the board.\nRight half heading: \"사람마다 자기 목록\". Illustration: a row of three lockers. Each locker has a person figure in front of it holding a key; one locker door is open showing a small checklist inside. Other locker doors are closed.\nUse the accent color #A54A28 only for the keys and the open locker."
+    },
+    {
+      "id": "owner-tag",
+      "page": "auth/per-user-data",
+      "prompt": "A left-to-right diagram around ONE large open box in the center labeled \"상자는 하나\" in gray under it.\nLeft side: a person figure putting a document into the box; above that arrow the label \"넣을 때 이름표\". The document has a small tag reading \"김하늘\".\nInside the box: several documents standing up; each has a small name tag on top, some reading \"김하늘\" and some reading \"이바다\".\nRight side: an arrow coming out of the box to the same person figure who now holds only two documents, both tagged \"김하늘\"; above that arrow the label \"꺼낼 때 내 것만\".\nUse the accent color #A54A28 only on the \"김하늘\" tags. Spell the names exactly: 김하늘 and 이바다."
+    },
+    {
+      "id": "crud-four",
+      "page": "database/what-is-crud",
+      "prompt": "A center element: a simple open ledger/list sheet icon labeled \"학급 문고 목록\". Around it, four equal action stations placed at top-left, top-right, bottom-left and bottom-right, each connected to the center by a short line. Each station = a simple icon, a big Korean word, and a small gray English word under it.\nTop-left: a book with a plus sign, \"만들기\", gray \"Create\".\nTop-right: a magnifying glass over a list, \"읽기\", gray \"Read\".\nBottom-left: a pencil writing on a line, \"바꾸기\", gray \"Update\".\nBottom-right: an eraser removing a line, \"지우기\", gray \"Delete\".\nUse the accent color #A54A28 only for the four capital first letters C, R, U, D of the gray English words. These four English words are the only English text allowed."
+    },
+    {
+      "id": "rules-librarian",
+      "page": "security/what-are-security-rules",
+      "prompt": "A left-to-right diagram in three zones.\nLeft zone: a browser window icon with two request slips flying out of it toward the right. Label under it: \"브라우저\" and small gray text \"요청을 보냄\".\nMiddle zone: a counter window in a wall. Behind the counter, a simple librarian figure holding an open register book drawn in the accent color #A54A28. Label under it: \"보안 규칙\" and small gray text \"누가 · 무엇을 · 읽기/쓰기\".\nRight zone: shelves of folders labeled \"데이터베이스\".\nOf the two request slips, one passes through the counter to the shelves with a check mark, the other stops at the counter with an X mark.\nAt the bottom center one line of gray text: \"판단은 데이터베이스 쪽에서\"."
+    },
+    {
+      "id": "browser-vs-server",
+      "page": "advanced/serverless-functions",
+      "prompt": "Two rooms side by side, separated by a wall drawn as a thick vertical line with a small pass-through window in the middle.\nLeft room heading: \"브라우저\" with small gray text \"= 교실, 누구나 봄\". Illustration: a desk with an open document on top and two person figures looking at it.\nRight room heading: \"서버 함수\" with small gray text \"= 교무실 금고\". Illustration: a closed safe drawn in the accent color #A54A28, with a key icon inside a small window of the safe, labeled \"비밀 키\".\nThrough the pass-through window: an arrow from left to right labeled \"부탁\" and an arrow from right to left labeled \"결과만\".\nAccent color only on the safe."
+    },
+    {
+      "id": "api-counter",
+      "page": "advanced/api",
+      "prompt": "A left-to-right diagram in three zones.\nLeft: a simple phone/browser window showing a small weather icon and a map pin icon. Label under it: \"내 앱\".\nMiddle: a service counter window in a wall (like a restaurant order window), drawn in the accent color #A54A28. Label under it: \"API\" and small gray text \"주문 창구\".\nRight: behind the wall, a simple kitchen-like area drawn only with light gray lines (#E1DDD8): a few gears and boxes, deliberately vague. Label under it: \"다른 서비스\" and small gray text \"안은 몰라도 됨\".\nArrows: from the app to the counter labeled \"요청\", and from the counter back to the app labeled \"결과\".\nThe word API is the only English text allowed."
+    },
+    {
+      "id": "db-vs-storage",
+      "page": "advanced/file-uploads",
+      "prompt": "Two areas side by side.\nLeft area: an open ring binder with a record page. On the page, two rows of text: \"작품 제목\" and \"3번 선반\". Heading above: \"데이터베이스\" with small gray text \"= 서류철, 글자·숫자\".\nRight area: a warehouse shelf unit with three shelves numbered 1, 2, 3; on shelf 3 sits a framed picture (a child's drawing of a sun and a house, very simple lines). Heading above: \"Storage\" with small gray text \"= 창고, 사진·파일\".\nA dashed arrow in the accent color #A54A28 goes from the \"3번 선반\" row on the binder page to the picture on shelf 3, with the label \"위치만 적기\" above the dashed arrow.\nThe word Storage is the only English text allowed.",
+      "textPatches": [
+        {
+          "box": [
+            149,
+            231,
+            694,
+            293
+          ],
+          "text": "= 서류철, 글자·숫자",
+          "color": "#5f5650",
+          "weight": 700,
+          "note": "생성 모델이 숫자를 슷자처럼 그렸다. 원본을 다시 만들면 좌표도 다시 잰다."
+        }
+      ]
+    },
+    {
+      "id": "git-branch",
+      "page": "advanced/git-advanced",
+      "prompt": "A horizontal timeline across the middle of the image: a thick dark line with four round save-point dots, labeled at the left end \"원본\".\nFrom the second dot, a branch line drawn in the accent color #A54A28 curves upward and runs parallel above the main line with two dots on it, labeled \"실험 갈래\".\nAt the end of the branch, two possible outcomes drawn side by side at the right: (1) the branch curves back down and joins the main line at its last dot, with a check mark and the label \"마음에 들면 합치기\"; (2) a short dashed continuation that ends at a small trash bin icon with the label \"아니면 버리기\".\nUnder the main line, small gray text: \"원본은 처음부터 끝까지 안전\"."
+    },
+    {
+      "id": "split-agents",
+      "page": "advanced/multiple-agents",
+      "prompt": "A top-to-bottom split-and-merge diagram.\nTop: a large rounded box labeled \"큰 작업\" with small gray text \"학년 행사 준비\".\nJust below it, a small label in the accent color #A54A28: \"누가 무엇을 먼저 정하기\".\nMiddle: three arrows fan out downward to three simple person figures side by side, each with a small icon and label: a script page \"대본\", a scissors-and-box icon \"소품\", a document with lines \"안내문\".\nBottom: three arrows converge into one rounded box labeled \"모아서 확인\".\nKeep everything else in the dark line color."
+    },
+    {
+      "id": "trim-before-sending",
+      "page": "cowork/privacy-and-school-data",
+      "prompt": "A left-to-right flow of three steps connected by arrows.\nStep 1: a document icon with three rows; each row starts with a short dark bar that stands for a real name. Beneath it a small drawer icon. Label: \"원본은 따로\".\nStep 2: the same document as a copy (a small copy symbol on its corner); the name bars are replaced by the words \"학생1\", \"학생2\", \"학생3\" written in the accent color #A54A28, and a simple marker pen icon beside it. Label: \"복사본에서 지우기·바꾸기\".\nStep 3: an open folder icon receiving the copy. Label: \"작업 폴더\".\nNo real-looking names anywhere."
+    },
+    {
+      "id": "notebook-vs-chalkboard",
+      "page": "features/incognito",
+      "prompt": "Two halves side by side with a thin vertical divider line (#E1DDD8).\nLeft half heading: \"평소 대화\". Illustration: an open spiral notebook with several written lines (gray bars, no readable text) and a bookmark. Under it two short gray lines of text: \"목록에 남음\" and \"메모리에 쓰임\".\nRight half heading: \"시크릿 대화\" in the accent color #A54A28. Illustration: a simple rectangular chalkboard (light fill #F2F0EC, dark outline, not green) with a chalkboard eraser wiping half of the lines away. Under it two short gray lines of text: \"목록에 안 남음\" and \"끝나면 지움\".\nAccent color only on the heading \"시크릿 대화\" and the eraser."
+    },
+    {
+      "id": "project-clear-file",
+      "page": "chat/projects",
+      "prompt": "One large clear file folder (a transparent document holder drawn with outline and very light fill) in the center, labeled on its tab \"3학년 담임 업무\". The folder outline uses the accent color #A54A28.\nInside the folder, at the top: two items side by side, a document with a small calendar grid labeled \"자료\" and a note card with three lines labeled \"지침\".\nInside the folder, at the bottom: three speech-bubble icons in a row labeled \"대화 1\", \"대화 2\", \"대화 3\". Thin light lines connect each speech bubble up to both items.\nBelow the folder, one line of gray text: \"모든 대화가 함께 참고\"."
+    },
+    {
+      "id": "local-vs-cloud",
+      "page": "advanced/cloud",
+      "prompt": "Two halves side by side with a thin vertical divider line (#E1DDD8).\nLeft half heading: \"로컬\" with small gray text \"내 컴퓨터의 폴더\". Illustration: a desk with a laptop and an open folder icon beside it, and a person figure sitting at the desk. Under it, one gray line: \"컴퓨터를 끄면 멈춤\".\nRight half heading: \"클라우드\" in the accent color #A54A28, with small gray text \"관리되는 컴퓨터\". Illustration: a simple cloud shape containing a computer icon that keeps working (small gear), and below it a box icon labeled \"GitHub 저장소\" connected to the cloud with a line. A closed laptop sits at the bottom. Under it, one gray line: \"꺼도 계속\".\nThe word GitHub is the only English text allowed."
     }
   ]
 }
