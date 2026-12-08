@@ -1,0 +1,133 @@
+{
+  "style": "A calm, flat explanatory diagram for a Korean documentation website whose readers are beginner teachers. The solid background color #FBFAF7 fills the entire canvas edge to edge: no frame, no border, no card around the whole picture, no vignette. Draw with clean, uniform, medium-weight lines in #241E1A (warm near-black). Use #69625D for secondary text, and #F2F0EC or #E1DDD8 for soft flat fills. Use exactly one accent color, #A54A28 (muted terracotta), and only for the one element the viewer should notice first. Icons are simple geometric line icons (folder, document, laptop, phone, browser window, cloud, key, door, person) in the same line weight. People are simple friendly line-drawn figures with no facial detail. Korean labels use a clean modern sans-serif like Pretendard, set large so they stay legible when the image is shown only 360px wide; keep labels short. No gradients, no shadows, no glow, no 3D, no glass effects, no textures, no paper grain, no decorative blobs or background shapes, no sparkles, no emoji, no logos or brand marks, no realistic software screenshots, and no English words unless the content explicitly asks for them. Generous whitespace, balanced composition, everything aligned to a simple grid.",
+  "figures": [
+    {
+      "id": "three-ways",
+      "page": "getting-started/three-ways",
+      "prompt": "Three equal columns side by side, separated by generous space (no boxes around the columns). Each column has a small heading at the top, a simple line illustration in the middle, and a result label at the bottom.\nColumn 1 heading: \"Chat\" and under it \"같이 생각하기\". Illustration: a person sitting at a laptop with two speech bubbles going back and forth between the person and a simple rounded chat window that shows two plain text lines (no robot, no face in the window). Bottom label: \"대화창의 글\".\nColumn 2 heading: \"Cowork\" and under it \"일 맡기기\" (spelling: 일 / 맡 / 기 / 기 — the second syllable is 맡 with final consonant ㅌ, never 말). Illustration: an open folder holding several documents, an arrow, and one neat finished document with a small table on it. Bottom label: \"폴더 안의 파일\".\nColumn 3 heading: \"Code\" and under it \"직접 만들기\". Illustration: a laptop whose screen shows a very simple app with one big round button and a countdown timer shape (no readable numbers). Bottom label: \"실행되는 프로그램\".\nAccent color #A54A28 only on the three short headings \"같이 생각하기\", \"일 맡기기\", \"직접 만들기\". Everything else in the dark line color.",
+      "textPatches": [
+        {
+          "box": [
+            680,
+            243,
+            999,
+            317
+          ],
+          "text": "일 맡기기",
+          "color": "#a44c2c",
+          "weight": 800,
+          "note": "생성 모델이 세 번 모두 '말기기'로 그렸다. 원본을 다시 만들면 이 좌표도 다시 재야 한다."
+        }
+      ]
+    },
+    {
+      "id": "claude-code-loop",
+      "page": "code/what-is-claude-code",
+      "prompt": "A circular workflow diagram with four steps arranged clockwise around a center, connected by curved arrows.\nCenter: a large open folder icon drawn with the accent color #A54A28, labeled \"프로젝트 폴더\".\nTop step: a simple person icon with a speech bubble, label \"말로 부탁하기\".\nRight step: a document icon with a small pencil, label \"파일 읽고 고치기\".\nBottom step: a browser window icon showing a simple page layout, label \"실행해서 보여 주기\".\nLeft step: a person icon with a magnifying glass, label \"확인하고 다시 부탁\".\nArrows go top → right → bottom → left → back to top. Steps are icons with labels, no boxes around them."
+    },
+    {
+      "id": "save-record-backup",
+      "page": "code/save-vs-backup",
+      "prompt": "Three horizontal rows stacked vertically, each row = a label on the left and a small illustration on the right. Thin light divider lines (#E1DDD8) between rows.\nRow 1 label: \"저장\" and smaller gray text \"덮어쓰기\". Illustration: one document icon with a circular overwrite arrow on it; the previous version is shown faded and crossed out with a thin line.\nRow 2 label: \"기록\" and smaller gray text \"시점마다 남기기\". Illustration: a horizontal timeline inside a laptop outline with four dots; above the dots small labels \"1\", \"2\", \"3\", \"4\"; a curved arrow from dot 4 going back to dot 2.\nRow 3 label: \"백업\" and smaller gray text \"다른 곳에 한 벌 더\". Illustration: the same four-dot timeline inside the laptop, an arrow pointing right to a cloud icon that contains an identical copy of the four-dot timeline.\nAccent color #A54A28 only on the cloud copy in row 3."
+    },
+    {
+      "id": "deploy-flow",
+      "page": "deployment/what-is-deployment",
+      "prompt": "A left-to-right flow of four stations connected by arrows, on one horizontal line.\nStation 1: a laptop with a folder icon on its screen, label \"내 컴퓨터\" and small gray text below \"프로젝트 폴더\".\nStation 2: a simple cloud-shaped storage box icon (no logo), label \"GitHub\" and small gray text below \"온라인 보관\".\nStation 3: a simple server/upload icon shaped like an upward triangle on a rectangle (no logo), label \"Vercel\" and small gray text below \"인터넷에 올리기\".\nStation 4: a small group of devices (a phone and a tablet) showing the same simple web page, label \"누구나 접속\" and small gray text below \"인터넷 주소\".\nAbove the arrow between station 1 and station 2, small text \"올리기\". Above the arrow between station 2 and station 3, small text \"자동으로 배포\". Draw the arrow from station 2 to station 3 in the accent color #A54A28. No logos anywhere."
+    },
+    {
+      "id": "localstorage-vs-database",
+      "page": "storage/what-is-localstorage",
+      "prompt": "Two halves side by side with a thin vertical divider line (#E1DDD8) between them.\nLeft half heading: \"LocalStorage\". Illustration: a laptop with a small box drawn inside its browser window, the box labeled \"이 브라우저 안\". Next to it a phone with an empty box; between the laptop and the phone a dashed line with a small break in the middle, showing they are not connected. Caption under the left half: \"이 기기에서만 보입니다\".\nRight half heading: \"데이터베이스\". Illustration: a cloud icon drawn in the accent color #A54A28 at the top center, labeled \"데이터베이스\", with solid lines connecting it down to a laptop, a phone and a tablet. Caption under the right half: \"어느 기기에서나 같습니다\"."
+    },
+    {
+      "id": "realtime-sync",
+      "page": "realtime/what-is-realtime",
+      "prompt": "A classroom-style scene drawn as a simple diagram. On the left, a teacher figure at a laptop; the laptop screen shows a very simple scoreboard with three rows of bars (no readable numbers) and the second bar just got longer, highlighted with the accent color #A54A28. Label above the teacher: \"여기서 바꾸면\".\nIn the center, a cloud icon labeled \"데이터베이스\" with arrows from the laptop to the cloud and from the cloud to the right side.\nOn the right, three student tablets stacked loosely, each showing the same scoreboard with the same highlighted longer second bar in #A54A28. Label above them: \"모든 화면에 바로\".\nSmall gray text under the whole picture in the center: \"새로고침 없이\"."
+    },
+    {
+      "id": "authn-vs-authz",
+      "page": "auth/what-is-authorization",
+      "prompt": "A two-step diagram, left to right, like entering a school building.\nStep 1 on the left: a person figure showing an ID card to a gate. Big label \"인증\" and below it \"누구인가요?\".\nAn arrow to the right.\nStep 2 on the right: inside a hallway, three doors in a row. The first door is open with a small check mark, labeled \"내 자료\". The second door is closed with a small lock icon, labeled \"다른 사람 자료\". The third door is closed with a small lock icon, labeled \"관리자 기능\". Big label above the doors \"권한\" and below it \"무엇을 할 수 있나요?\".\nUse the accent color #A54A28 only for the open first door and its check mark."
+    },
+    {
+      "id": "config-vs-rules",
+      "page": "security/hiding-config-is-not-security",
+      "prompt": "A simple school building front view as a diagram. On the left, a large sign board in front of the building labeled \"설정값\" with small gray text \"= 주소, 누구나 압니다\". The building door in the center is closed with a big padlock drawn in the accent color #A54A28, labeled \"보안 규칙\" with small gray text \"= 잠긴 문\". A person figure stands in front of the door reading the address sign but cannot enter. Keep the building very simple: a rectangle with a triangular roof line, a few window rectangles, one door."
+    },
+    {
+      "id": "permission-modes",
+      "page": "code/getting-started",
+      "prompt": "A vertical scale like a simple ladder or thermometer with four steps, drawn on the left half of the image; on the right of each step, a label and a short gray description. A tall arrow on the far left points upward, labeled \"맡기는 정도\".\nFrom bottom to top:\nStep 1 label \"계획\" with gray text \"읽고 계획만 세웁니다\" and a small clipboard icon.\nStep 2 label \"수동\" with gray text \"고치기 전에 매번 묻습니다\" and a small hand-raised icon. This step is highlighted with the accent color #A54A28 and has a small tag beside it reading \"처음엔 여기\".\nStep 3 label \"편집 허용\" with gray text \"파일은 바로 고칩니다\" and a small pencil icon.\nStep 4 label \"자동\" with gray text \"묻지 않고 진행합니다\" and a small fast-forward icon.\nKeep it clean and spacious."
+    },
+    {
+      "id": "plan-first",
+      "page": "code/plan-with-claude",
+      "prompt": "Two parts stacked vertically.\nTop part: a left-to-right flow of three steps connected by arrows. Step 1: a clipboard with a checklist icon, label \"계획 받기\". Step 2: the same clipboard with a pencil crossing out one line and adding another, label \"계획 고치기\". Step 3: a simple house being built icon, label \"만들기\".\nBottom part: two horizontal bars aligned on the left, like a simple bar chart without axes. Bar A is short and drawn in the accent color #A54A28, with the label on its left \"계획에서 바꾸면\" and at its right end \"금방\". Bar B is very long and drawn in light gray fill #E1DDD8 with dark outline, with the label on its left \"다 만든 뒤 바꾸면\" and at its right end \"한참\"."
+    },
+    {
+      "id": "vague-vs-clear-request",
+      "page": "code/first-request",
+      "prompt": "Two columns side by side, separated by a thin vertical divider (#E1DDD8).\nLeft column heading: \"한 줄 요청\". Below it, a speech bubble containing \"홈페이지 만들어 줘\". A down arrow to a small browser window showing a generic, cluttered page with random shapes, and a large question mark beside it.\nRight column heading: \"필요한 것을 담은 요청\". Below it, a note card with five short lines, each line starting with a small bullet: \"무엇을\", \"담을 내용\", \"누가 볼지\", \"넣지 말 것\", \"확인 방법\". A down arrow to a small browser window showing a tidy, simple page layout, with a check mark in the accent color #A54A28 beside it.\nThe right column heading and check mark are the only accent elements."
+    },
+    {
+      "id": "when-stuck",
+      "page": "code/go-back",
+      "prompt": "A simple decision flowchart, top to bottom then branching left and right.\nTop: a rounded box \"뭔가 이상하다\".\nArrow down to a box with a stop-button icon (a square inside a circle): \"먼저 멈추기\". This box uses the accent color #A54A28 outline.\nArrow down to a diamond shape containing \"방금 고친 것만 문제인가요?\".\nFrom the diamond, a left arrow labeled \"예\" to a rounded box with a counter-clockwise arrow icon: \"되돌려 달라고 하기\".\nFrom the diamond, a right arrow labeled \"아니요\" to a rounded box with a small note icon and a plus icon: \"요약 받고 새 대화\".\nAll boxes have dark outlines and no fill or very light fill #F2F0EC."
+    },
+    {
+      "id": "context-fill",
+      "page": "chat/keep-talking",
+      "prompt": "Three school chalkboard-like panels in a row (drawn as simple rectangles with a light fill #F2F0EC and dark outline, not green), each with a label underneath and a small caption above.\nPanel 1 caption above: \"대화 초반\". Inside: three clean, dark horizontal lines with lots of empty space. Label under it: \"또렷합니다\".\nPanel 2 caption above: \"아주 길어진 대화\". Inside: the panel is crowded with many lines; the lines in the top part are faded to very light gray as if erased, the bottom lines dark. Label under it: \"앞부분이 흐려집니다\".\nPanel 3 caption above: \"새 대화 + 요약\". Inside: exactly five neat dark lines with a small accent-colored (#A54A28) bracket beside them. Label under it: \"다시 또렷합니다\".\nArrows between panel 1 → panel 2 → panel 3."
+    },
+    {
+      "id": "request-parts",
+      "page": "chat/good-requests",
+      "prompt": "Three labeled pieces combining into one request, like puzzle pieces or blocks lining up.\nOn the left, three stacked rounded blocks, each with a bold label and a smaller gray example:\nBlock 1: label \"무엇을\", example \"독서 활동 아이디어\".\nBlock 2: label \"왜·누구에게\", example \"4학년 국어, 40분 수업\". This block uses the accent color #A54A28 outline and label, because it changes the result most.\nBlock 3: label \"어떤 형태로\", example \"다섯 가지, 제목과 두 줄\".\nArrows from all three blocks converge to the right into one large speech bubble that contains three short dark lines (no readable text), labeled underneath \"좋은 요청\"."
+    },
+    {
+      "id": "cowork-flow",
+      "page": "cowork/what-is-cowork",
+      "prompt": "A left-to-right flow of five steps connected by arrows, in one row, each step an icon with a label under it.\nStep 1: a folder icon, label \"작업 폴더\".\nStep 2: a magnifying glass over documents, label \"읽고 나누기\".\nStep 3: a checklist with the first two items checked and a progress indicator, label \"단계별로 진행\". Under this step, a small gray note with a small raised-hand icon: \"지우기 전엔 물어봄\".\nStep 4: a new document with a small table on it, label \"결과 파일\".\nStep 5: a person with a magnifying glass, label \"내가 확인\". This last step uses the accent color #A54A28."
+    },
+    {
+      "id": "delegate-matrix",
+      "page": "cowork/what-to-delegate",
+      "prompt": "A clean 2 by 2 grid of four equal squares with thin dark lines, with axis labels outside the grid.\nHorizontal axis under the grid: on the left \"되돌리기 쉬움\", on the right \"되돌리기 어려움\", with a thin double-headed arrow between.\nVertical axis on the left side of the grid: at the bottom \"틀려도 괜찮음\", at the top \"틀리면 큰일\", with a thin double-headed arrow between.\nQuadrants (each has a bold label and a small gray example line):\nBottom-left: \"바로 맡기기\" with \"요약, 표 정리\".\nTop-left: \"꼼꼼히 확인\" with \"안내문 초안\".\nBottom-right: \"복사본에서만\" with \"원본 파일 정리\".\nTop-right: \"마지막은 내가\" with \"보내기, 지우기\". This top-right square has a light accent tint and its label is in the accent color #A54A28.\nNo icons needed; typography only, very tidy.",
+      "textPatches": [
+        {
+          "box": [
+            507,
+            513,
+            923,
+            594
+          ],
+          "text": "바로 맡기기",
+          "color": "#241e1a",
+          "weight": 800,
+          "note": "Codex가 '말기기'로 그렸다며 저장을 거부해, 버려진 시안(받침은 ㅌ으로 보였음)을 원본으로 쓰고 글자만 확실하게 덮었다. 원본을 다시 만들면 좌표도 다시 재야 한다."
+        }
+      ]
+    },
+    {
+      "id": "claude-md-rules",
+      "page": "advanced/claude-md",
+      "prompt": "A classroom scene as a simple diagram. On the back wall, a poster sheet titled \"CLAUDE.md\" with three short dark lines on it (no readable text), pinned at the top corners. The poster is outlined in the accent color #A54A28.\nIn front, a simple helper figure (a friendly line-drawn person) sits at a desk with a laptop and looks up at the poster; a dashed line goes from the poster to the figure's head.\nOn the right side, a vertical sequence of three small numbered labels with tiny icons: \"① 규칙 먼저 읽기\" (poster icon), \"② 폴더 살펴보기\" (folder icon), \"③ 부탁 처리\" (speech bubble icon).\nTop-left caption: \"새 대화마다\"."
+    },
+    {
+      "id": "env-local",
+      "page": "database/environment-variables",
+      "prompt": "A diagram with three areas.\nLeft area: a laptop with an open folder above it labeled \"프로젝트 폴더\". Inside the folder, three file icons: two plain ones labeled \"코드\" and \"화면\", and one highlighted file labeled \".env.local\" with a small key icon, drawn in the accent color #A54A28.\nTop-right area: a cloud labeled \"GitHub\". A solid arrow goes from the two plain files to the cloud, labeled \"올리기\". A short arrow from the .env.local file toward GitHub is blocked by a small barrier line, with a gray note \"올리지 않음\".\nBottom-right area: a simple rectangle box with an upward triangle icon labeled \"Vercel\". A person figure stands beside it with an arrow from the person to the box labeled \"값은 따로 등록\".\nNo logos."
+    },
+    {
+      "id": "project-folder-desk",
+      "page": "code/project-folder",
+      "prompt": "A simple scene: on the left, a work desk seen from the front with papers laid on top; a big label above the desk \"프로젝트 폴더\" and a smaller gray label \"= 작업용 책상\". On the desk are three neat sheets with small labels: \"화면\", \"동작\", \"그림\". A friendly line-drawn helper figure sits at the desk looking at the papers. The desk top outline is drawn in the accent color #A54A28.\nOn the right, separated by a doorway line, a closed filing cabinet in another room, labeled \"다른 폴더\", with a small gray note \"가져오기 전엔 볼 수 없음\"."
+    },
+    {
+      "id": "mcp-plug",
+      "page": "advanced/mcp",
+      "prompt": "A diagram based on a power strip analogy. In the center, a horizontal power strip with three identical sockets, labeled under it \"MCP\" and smaller gray text \"같은 규격\". The power strip is outlined in the accent color #A54A28.\nOn the left, a rounded square labeled \"Claude\" connected to the power strip by a cable.\nOn the right, three simple service icons, each with a cable and a plug going into one socket: a calendar icon labeled \"캘린더\", a stacked-papers icon labeled \"문서함\", and a cylinder (database) icon labeled \"데이터베이스\".\nAll plugs look identical, which is the point."
+    }
+  ]
+}

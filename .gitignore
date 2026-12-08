@@ -46,3 +46,6 @@ next-env.d.ts
 # generated at build
 /out/
 /public/search-index.json
+
+# 개념 그림 원본 (scripts/generate-figures.mjs)
+/.figures-src/

@@ -13,6 +13,7 @@
  *  6. 본문에 H1(# )이 없고 H2(## )가 하나 이상 있는가 (제목은 navigation.ts가 담당)
  *  7. 남은 placeholder 표시(TODO, TBD, lorem, 준비 중)가 없는가
  *  8. 내부 링크(/course/page)가 실제 페이지를 가리키는가
+ *  9. <Screenshot>·<Figure>의 이미지 파일이 public/ 에 있고 alt가 있는가
  */
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -34,6 +35,7 @@ const ALLOWED_COMPONENTS = new Set([
   "PromptBox",
   "ScreenGuide",
   "Screenshot",
+  "Figure",
   "Success",
   "Troubleshoot",
   "Problem",
@@ -124,6 +126,21 @@ for (const course of targetCourses) {
     // JSX 표현식 (blockJS 로 제거되므로 쓰지 않는다)
     const expr = /=\{/.exec(body);
     if (expr) err(rel, "prop 값에 {} 표현식을 쓰지 마세요. 문자열(\"...\")만 허용됩니다");
+
+    // 이미지 파일과 대체 텍스트
+    for (const m of body.matchAll(/<(Screenshot|Figure)\b([^>]*)\/>/g)) {
+      const src = /\bsrc="([^"]+)"/.exec(m[2])?.[1];
+      const alt = /\balt="([^"]*)"/.exec(m[2])?.[1];
+      if (!src) err(rel, `<${m[1]}>에 src 가 없습니다`);
+      else {
+        try {
+          await fs.access(path.join(ROOT, "public", src));
+        } catch {
+          err(rel, `이미지 파일이 없습니다: public${src}`);
+        }
+      }
+      if (!alt || alt.trim().length < 10) err(rel, `<${m[1]}>의 alt 가 없거나 너무 짧습니다. 그림을 못 보는 사람도 내용을 알 수 있게 쓰세요`);
+    }
 
     // 내부 링크
     for (const m of body.matchAll(/\]\((\/[^)\s#]+)(#[^)]*)?\)/g)) {

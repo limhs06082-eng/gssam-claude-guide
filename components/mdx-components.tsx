@@ -4,7 +4,7 @@ import { Analogy, Note, TeacherTip } from "@/components/learning/callout";
 import { Choice, Option } from "@/components/learning/choice";
 import { PromptBox } from "@/components/learning/prompt-box";
 import { ScreenGuide } from "@/components/learning/screen-guide";
-import { Screenshot } from "@/components/learning/screenshot";
+import { Figure, Screenshot } from "@/components/learning/screenshot";
 import { Step, Steps } from "@/components/learning/steps";
 import { Success } from "@/components/learning/success";
 import { Problem, Troubleshoot } from "@/components/learning/troubleshoot";
@@ -50,6 +50,7 @@ export const mdxComponents = {
   PromptBox,
   ScreenGuide,
   Screenshot,
+  Figure,
   Success,
   Troubleshoot,
   Problem,
