@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { VisitCounter } from "./visit-counter";
 
 export function SiteFooter() {
   return (
@@ -21,6 +22,7 @@ export function SiteFooter() {
             ChatGPT 가이드 ↗
           </a>
         </p>
+        <VisitCounter />
       </div>
     </footer>
   );
